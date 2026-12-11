@@ -17,11 +17,11 @@
   src: url("fonts/ibm-plex-mono-500-latin.woff2") format("woff2");
 }
 :root {
-  --bg: #ffffff; --bg-tint: #f7f7f4;
-  --text: #111113; --text-heading: #303130; --text-dim: #616160; --text-faint: #717270;
-  --border: #e4e4df; --border-strong: #91928f;
-  --navy: #011f5b; --navy-deep: #001541; --navy-soft: #dbe3f5;
-  --rust: #990000; --good: #1d6f3f;
+  --bg: #ffffff; --bg-tint: #f2f4f8;
+  --text: #212326; --text-heading: #40464c; --text-dim: #626a73; --text-faint: #626a73;
+  --border: #dde1e6; --border-strong: #8b959e;
+  --navy: #750014; --navy-deep: #52000e; --navy-soft: #f1e6e8;
+  --rust: #750014; --accent: #ff1423; --good: #1d6f3f;
   --font-sans: Verdana, Geneva, "DejaVu Sans", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
@@ -46,7 +46,7 @@ nav.topnav .brand:after { content: ""; display: inline-block; width: 2px; height
 .page { max-width: 600px; margin: 0 auto; padding: 4rem 1.5rem; }
 .overline { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text-dim); display: block; margin-bottom: 1.25rem; }
 h1 { font-size: clamp(2rem, 4.5vw, 2.6rem); letter-spacing: -.01em; margin: 0 0 1rem; color: var(--text-heading); }
-.accent { color: var(--rust); }
+.accent { color: var(--accent); }
 .lede { color: var(--text); margin: 0 0 2rem; }
 
 .card {
