@@ -9,14 +9,14 @@
 <meta property="og:title" content="Colorado 14ers">
 <meta property="og:description" content="Quick reference for all 58 Colorado 14,000 ft peaks. Routes, difficulty, ratings. Track your summits.">
 <meta property="og:url" content="https://siriusganesh.github.io/co-14ers/">
-<meta property="og:image" content="https://siriusganesh.github.io/co-14ers/og-image.png?v=3">
+<meta property="og:image" content="https://siriusganesh.github.io/co-14ers/og-image.png?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Colorado 14ers — quick reference for all 58 peaks above 14,000 ft.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Colorado 14ers">
 <meta name="twitter:description" content="Quick reference for all 58 Colorado 14,000 ft peaks. Routes, difficulty, ratings. Track your summits.">
-<meta name="twitter:image" content="https://siriusganesh.github.io/co-14ers/og-image.png?v=3">
+<meta name="twitter:image" content="https://siriusganesh.github.io/co-14ers/og-image.png?v=4">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" id="themeColor" content="#ffffff">
@@ -34,7 +34,7 @@
   var dark = stored ? stored === "dark"
                     : window.matchMedia("(prefers-color-scheme: dark)").matches;
   document.documentElement.dataset.theme = dark ? "dark" : "light";
-  if (dark) document.getElementById("themeColor").content = "#000000";
+  if (dark) document.getElementById("themeColor").content = "#13294b";
 })();
 </script>
 <script src="vendor/supabase.min.js" defer></script>
@@ -49,11 +49,11 @@
 }
 :root {
   color-scheme: light;
-  --bg: #ffffff; --bg-tint: #f2f4f8;
-  --text: #212326; --text-heading: #40464c; --text-dim: #626a73; --text-faint: #626a73;
-  --border: #dde1e6; --border-strong: #8b959e;
-  --navy: #750014; --navy-deep: #52000e; --navy-soft: #f1e6e8;
-  --rust: #750014; --rust-soft: #f1e6e8; --accent: #ff1423;
+  --bg: #ffffff; --bg-tint: #f4f4f4;
+  --text: #252525; --text-heading: #13294b; --text-dim: #707372; --text-faint: #707372;
+  --border: #c6c7c6; --border-strong: #8e9090;
+  --navy: #13294b; --navy-deep: #c84113; --navy-soft: #c4e9f5; --hover: #c84113;
+  --rust: #c84113; --rust-soft: #f4f4f4; --accent: #ff5f05;
   --good: #1d6f3f; --good-soft: #dcefe2;
   --amber: #b8860b; --amber-soft: #f5ebcd;
   /* Text drawn ON a filled swatch. Split out of the rules below because the
@@ -72,14 +72,14 @@
    misses (3.76) and this one does not. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #000000; --bg-tint: #101213;
-  --text: #f2f4f8; --text-heading: #ffffff; --text-dim: #b8c2cc; --text-faint: #8b959e;
-  --border: #40464c; --border-strong: #626a73;
-  --navy: #ff1423; --navy-deep: #ff6670; --navy-soft: #330407;
-  --rust: #ff1423; --rust-soft: #330407; --accent: #ff1423;
+  --bg: #13294b; --bg-tint: #0d1d34;
+  --text: #ffffff; --text-heading: #ffffff; --text-dim: #c6c7c6; --text-faint: #8e9090;
+  --border: #4e5e78; --border-strong: #7d899c;
+  --navy: #ff5f05; --navy-deep: #ffffff; --navy-soft: #0d1d34; --hover: #ff5f05;
+  --rust: #ff5f05; --rust-soft: #0d1d34; --accent: #ff5f05;
   --good: #5cc98a; --good-soft: #16301f;
   --amber: #dcae4a; --amber-soft: #362c10;
-  --on-accent: #000000; --on-rust: #000000; --on-good: #08190f; --amber-text: #e8cf94;
+  --on-accent: #13294b; --on-rust: #13294b; --on-good: #08190f; --amber-text: #e8cf94;
 }
 * { box-sizing: border-box; }
 html { scrollbar-gutter: stable; }
@@ -96,7 +96,7 @@ a {
   border-bottom: 1px solid var(--navy-soft);
   transition: border-color .12s ease, color .12s ease;
 }
-a:hover { color: var(--navy-deep); border-bottom-color: var(--navy-deep); }
+a:hover { color: var(--hover); border-bottom-color: var(--hover); }
 
 h1, h2, h3 {
   font-family: var(--font-sans); color: var(--text-heading);
@@ -135,7 +135,7 @@ strong { color: var(--text-heading); font-weight: 700; }
   color: var(--text-dim); margin-top: -.25rem;
 }
 .hero-source a { color: var(--navy); border-bottom: 1px solid var(--navy-soft); }
-.hero-source a:hover { color: var(--navy-deep); border-bottom-color: var(--navy-deep); }
+.hero-source a:hover { color: var(--hover); border-bottom-color: var(--hover); }
 
 /* Kicker row: the overline keeps the left, the theme toggle takes the right.
    Inline rather than fixed -- a floating control would sit over the table on
@@ -154,7 +154,7 @@ strong { color: var(--text-heading); font-weight: 700; }
   border: 1px solid var(--border-strong); border-radius: 0;
   background: var(--bg); color: var(--text-dim); cursor: pointer;
 }
-.theme-toggle:hover { border-color: var(--navy); color: var(--navy); background: var(--navy-soft); }
+.theme-toggle:hover { border-color: var(--hover); color: var(--hover); background: var(--bg-tint); }
 .theme-toggle:focus-visible { outline: none; border-color: var(--navy); box-shadow: inset 0 -2px 0 0 var(--navy); }
 /* The icon names the theme the click switches TO, so only one is ever drawn.
    Swapped in CSS off data-theme rather than in JS, so the button is already
@@ -200,7 +200,7 @@ section.block > header .meta {
   font: inherit; color: var(--navy); cursor: pointer; letter-spacing: .04em;
   border-bottom: 1px solid var(--navy-soft);
 }
-.auth-strip button.linklike:hover { color: var(--navy-deep); border-bottom-color: var(--navy-deep); }
+.auth-strip button.linklike:hover { color: var(--hover); border-bottom-color: var(--hover); }
 
 .auth-card {
   margin: 1rem 0 0;
@@ -238,7 +238,7 @@ section.block > header .meta {
   color: var(--text-dim); font-family: var(--font-mono); font-size: .75rem;
   letter-spacing: .04em; cursor: pointer; border-bottom: 1px solid transparent;
 }
-.auth-card button.linklike:hover { color: var(--navy); border-bottom-color: var(--navy-soft); }
+.auth-card button.linklike:hover { color: var(--hover); border-bottom-color: var(--navy-soft); }
 .auth-card .switch { color: var(--text-faint); font-size: .82rem; margin-top: .85rem; }
 .auth-card .err { color: var(--rust); font-family: var(--font-mono); font-size: .8rem; margin-top: .6rem; min-height: 1em; }
 .auth-card .ok  { color: var(--good); font-family: var(--font-mono); font-size: .8rem; margin-top: .6rem; }
@@ -275,7 +275,7 @@ section.block > header .meta {
 .controls .chip:focus-visible {
   outline: none; border-color: var(--navy); box-shadow: inset 0 -2px 0 0 var(--navy);
 }
-.controls .chip:hover:not(.suppress-hover-preview) { border-color: var(--navy); color: var(--navy); background: var(--navy-soft); }
+.controls .chip:hover:not(.suppress-hover-preview) { border-color: var(--hover); color: var(--hover); background: var(--bg-tint); }
 /* A kind: term names the exact route pool, so the any-route chip has nothing
    left to widen. Disabled rather than hidden, so no control moves under the
    cursor when the route-type select changes. */
@@ -313,7 +313,7 @@ section.block > header .meta {
   border: 1px solid var(--border-strong); border-radius: 0;
   background: var(--bg); color: var(--text-dim); cursor: pointer;
 }
-.controls .reset-btn:hover { border-color: var(--navy); color: var(--navy); background: var(--navy-soft); }
+.controls .reset-btn:hover { border-color: var(--hover); color: var(--hover); background: var(--bg-tint); }
 .controls .reset-btn:focus-visible { outline: none; border-color: var(--navy); box-shadow: inset 0 -2px 0 0 var(--navy); }
 /* Hover on the active "summited only" chip previews the inactive
    "off" state — the gray look of the base .chip rule — since the
@@ -370,7 +370,7 @@ th {
 }
 th.sort-asc::after { content: " \2191"; color: var(--navy); }
 th.sort-desc::after { content: " \2193"; color: var(--navy); }
-th:hover { color: var(--navy); }
+th:hover { color: var(--hover); }
 tbody tr { cursor: pointer; scroll-margin-top: 64px; }
 tbody tr:hover { background: var(--navy-soft); }
 tbody tr.summited td.peak-name { text-decoration: line-through; color: var(--text-faint); }
@@ -460,7 +460,7 @@ tbody tr.empty-row:hover { background: transparent; }
   font-size: .72rem;
 }
 .query-help > summary::-webkit-details-marker { display: none; }
-.query-help > summary:hover { border-color: var(--navy); color: var(--navy); }
+.query-help > summary:hover { border-color: var(--hover); color: var(--hover); }
 .query-help[open] > summary { border-color: var(--navy); color: var(--navy); background: var(--navy-soft); }
 .query-help-body {
   border: 1px solid var(--border); border-top: 0; padding: .85rem .9rem;
@@ -479,7 +479,7 @@ tbody tr.empty-row:hover { background: transparent; }
   padding: .3rem .5rem; border: 1px solid var(--border-strong);
   background: var(--bg); color: var(--navy);
 }
-.query-examples button:hover { border-color: var(--navy); background: var(--navy-soft); }
+.query-examples button:hover { border-color: var(--hover); background: var(--bg-tint); }
 @media (max-width: 640px) {
   .query-help-body dl { grid-template-columns: 1fr; gap: .15rem; }
   .query-help-body dd { margin-bottom: .35rem; }
@@ -504,7 +504,7 @@ td.peak-name mark {
   background: none; border: 0; padding: 0; margin: 0; font: inherit;
   color: inherit; text-align: left; cursor: pointer;
 }
-.range-filter:hover { color: var(--navy); text-decoration: underline; }
+.range-filter:hover { color: var(--hover); text-decoration: underline; }
 .range-filter:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 
 .link-btn {
@@ -630,7 +630,7 @@ tbody tr.is-open:hover { background: var(--navy-soft); }
   border-bottom: 1px solid transparent;
 }
 a.route-name { color: var(--text-heading); border-bottom: 1px solid var(--navy-soft); }
-a.route-name:hover { color: var(--navy); border-bottom-color: var(--navy); }
+a.route-name:hover { color: var(--hover); border-bottom-color: var(--hover); }
 .route-stats {
   margin-top: .5rem; display: grid; gap: .35rem 1.25rem;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -756,6 +756,9 @@ footer.page-footer {
   .controls input[type=search] { flex-basis: 100%; }
   .controls select { flex: 1 1 42%; min-width: 0; }
 }
+/* Illinois neutrals: Storm (#707372) is 4.35:1 on Storm 95 (#f4f4f4), below AA for
+   small text. On gray surfaces in the light theme, dim and faint text uses Storm 10. */
+:root:not([data-theme="dark"]) :is(.auth-strip, .controls .chip, .query-help > summary, .query-help-body, th, tbody tr.group-divider td, tr.detail-row > td, .panel, .badge.outline, .auth-card button.primary:disabled) { --text-dim: var(--text); --text-faint: var(--text); }
 </style>
 </head>
 <body>
@@ -2951,7 +2954,7 @@ function storedTheme() {
 }
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
-  themeMeta.content = theme === "dark" ? "#000000" : "#ffffff";
+  themeMeta.content = theme === "dark" ? "#13294b" : "#ffffff";
   // The label names the destination, matching the icon the CSS draws.
   const label = `switch to ${theme === "dark" ? "light" : "dark"} theme`;
   themeBtn.setAttribute("aria-label", label);
