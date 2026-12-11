@@ -7,7 +7,7 @@
 // Bump CACHE_VERSION when any PRECACHE file changes. When you bump a ?v= in
 // index.html, bump the matching entry here in the same commit, or the
 // precache entry never matches the request and that asset stays uncached.
-const CACHE_VERSION = "v1";
+const CACHE_VERSION = "v2";
 const CACHE_NAME = `co14ers-${CACHE_VERSION}`;
 
 const PRECACHE = [
