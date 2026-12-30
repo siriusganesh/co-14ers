@@ -78,7 +78,13 @@ self.addEventListener("fetch", (e) => {
 function navigate(e) {
   // no-cache: revalidate with the server (cheap ETag check) instead of taking
   // GitHub Pages' 10-minute HTTP cache, so a data deploy shows on next launch.
-  const network = fetch(ROOT, { cache: "no-cache" }).then((r) => {
+  //
+  // redirect: "manual" plus the pass-through below: when the site moves to a
+  // new address, GitHub Pages answers this URL with a 301. A worker may not
+  // answer a page load with a response that already followed a redirect (the
+  // load fails), so hand the original request back and let the browser follow.
+  const network = fetch(ROOT, { cache: "no-cache", redirect: "manual" }).then((r) => {
+    if (r.type === "opaqueredirect") return fetch(e.request);
     if (r && r.ok) {
       const copy = r.clone();
       e.waitUntil(caches.open(CACHE_NAME).then((c) => c.put(ROOT, copy)));
