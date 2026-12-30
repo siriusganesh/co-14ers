@@ -3,7 +3,7 @@
 Quick-reference site for all 58 Colorado 14,000 ft peaks, built
 from data scraped off [14ers.com](https://14ers.com).
 
-[Live →](https://siriusganesh.github.io/co-14ers/)
+[Live →](https://14ers.siriusganesh.com/)
 
 Use case: someone says "let's climb La Plata" and you want to know in
 10 seconds how hard it is and what the route options look like.

@@ -21,10 +21,10 @@ You have to do this part by hand (account creation + project provisioning aren't
    - "Enable email provider": on
    - "Confirm email": on (this turns on email verification)
 2. Authentication → URL Configuration:
-   - Site URL: `https://siriusganesh.github.io/co-14ers/`
+   - Site URL: `https://14ers.siriusganesh.com/`
    - Redirect URLs (add both):
-     - `https://siriusganesh.github.io/co-14ers/`
-     - `https://siriusganesh.github.io/co-14ers/reset.html`
+     - `https://14ers.siriusganesh.com/`
+     - `https://14ers.siriusganesh.com/reset.html`
 
 ## 4. Grab the public keys
 
